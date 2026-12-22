@@ -1,4 +1,3 @@
-import copy
 import datetime
 import itertools
 import os
@@ -118,10 +117,6 @@ class dotdict(dict):  # noqa: N801
             super().__delattr__(key)
         else:
             del self[key]
-
-    def __deepcopy__(self, memo):
-        # Use the default dict copying method to avoid infinite recursion.
-        return dotdict(copy.deepcopy(dict(self), memo))
 
 
 class dotdict_lax(dict):  # noqa: N801
